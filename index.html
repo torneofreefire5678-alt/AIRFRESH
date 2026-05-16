@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AIRFRESH</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand">AIRFRESH</div>
+      <div class="intro">
+        <h1>Climatización de Precisión</h1>
+        <p>AIRFRESH ofrece servicios premium en instalación, mantenimiento y purificación de aire con estética tecnológica y resultados confiables.</p>
+        <div class="cta-group">
+          <a class="button primary" href="#servicios">Solicitar Información</a>
+          <a class="button" href="#servicios">Contactar</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="stage" id="stage">
+        <div class="hologram-card">
+          <p style="color: rgba(255,255,255,.65); letter-spacing:.14em; text-transform:uppercase; font-size:.85rem;">Vista Explosiva 3D</p>
+        </div>
+        <div class="module">
+          <div class="layer layer-back" id="layer-1" data-label="Chasis / Soporte">
+            <div class="layer-inner">
+              <div class="sample-id">BACK</div>
+            </div>
+          </div>
+          <div class="layer layer-middle" id="layer-2" data-label="Núcleo / Motor">
+            <div class="layer-inner">
+              <div class="sample-id">MIDDLE</div>
+            </div>
+          </div>
+          <div class="layer layer-front" id="layer-3" data-label="Carcasa / Cubierta">
+            <div class="layer-inner">
+              <div class="sample-id">FRONT</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content">
+      <article class="services" id="servicios">
+        <h2 class="section-title">Nuestros Servicios</h2>
+        <div class="services-grid">
+          <div class="card">
+            <h3>Mantenimiento Preventivo</h3>
+            <p>Limpieza profunda del equipo con desinfección a vapor para eliminar polvo, moho y bacterias en todas las piezas.</p>
+          </div>
+          <div class="card">
+            <h3>Instalación de Élite</h3>
+            <p>Montaje perfecto de unidades Split y de ventana con acabados impecables y ajustes técnicos de alta precisión.</p>
+          </div>
+          <div class="card">
+            <h3>Purificación de Aire</h3>
+            <p>Eliminamos alérgenos, bacterias y contaminantes con soluciones de filtrado avanzadas y diseño higiénico.</p>
+          </div>
+          <div class="card">
+            <h3>Reparación y Diagnóstico</h3>
+            <p>Diagnóstico experto de tecnología Inverter y placas electrónicas, con reparación puntual y garantía de rendimiento.</p>
+          </div>
+        </div>
+      </article>
+
+      <div class="bottom-note">
+        <p>Diseñado para ofrecer una experiencia visual premium y una navegación clara, con énfasis en el servicio profesional y la precisión técnica.</p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const stage = document.getElementById('stage');
+      const layers = [...stage.querySelectorAll('.layer')];
+      const zValues = [-70, 20, 120];
+
+      function setLayerZ() {
+        layers.forEach((layer, index) => {
+          layer.style.setProperty('--z', zValues[index] + 'px');
+        });
+      }
+
+      function explodeView() {
+        stage.classList.add('exploded');
+        setLayerZ();
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            explodeView();
+            observer.disconnect();
+          }
+        });
+      }, {
+        threshold: 0.35
+      });
+
+      observer.observe(stage);
+    });
+  </script>
+</body>
+</html>
